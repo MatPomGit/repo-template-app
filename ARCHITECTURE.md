@@ -11,6 +11,7 @@ Po utworzeniu `app-*` opisz rzeczywistego użytkownika, najważniejszy przypadek
 - **Source of truth:** to repozytorium posiada kod aplikacji i publiczne kontrakty.
 - **Upstream:** zależności muszą mieć wersjonowane wydania, lockfile lub przypięty SHA/digest, w zakresie obsługiwanym przez dany ekosystem.
 - **Downstream:** `msc-*` i inne odbiorniki korzystają ze stabilnego wydania lub ustalonego SHA, a nie z kopii źródła.
+- **Platformy:** jedna stała gałąź `main`; kod w `src/desktop/`, `src/android/`, `src/web/` zależnie od potrzeb; `src/common/` opcjonalnie.
 - **Moduły:** adaptery sprzętowe, UI/rendering, I/O i logika domenowa są rozdzielane, gdy powstają takie komponenty.
 - **Dane:** eksport jest wersjonowany przez [config/events.schema.json](config/events.schema.json), a faktyczne przepływy wymagają oceny prywatności.
 - **Odtwarzalność:** dokumentuj środowisko, konfigurację, jednostki, zależności oraz wynik rzeczywistych testów.

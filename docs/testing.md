@@ -8,7 +8,7 @@ python scripts/validate_repository.py --phase scaffold
 python scripts/validate_documentation.py
 python -m pip check
 python -m unittest discover -s tests -v
-python src/example_cli.py --output outputs/example.synthetic.json
+python src/desktop/example_cli.py --output outputs/example.synthetic.json
 ```
 
 Walidator dokumentacji wymusza liczbę znaków Unicode zgodnie z [polityką](../config/documentation-policy.json); przekroczenie limitu, zły format polityki lub brak wymaganej dokumentacji powodują FAIL. Sama długość i obecność dokumentów nie potwierdzają kompletności architektury, weryfikacji zagrożeń ani prawdziwości deklaracji.

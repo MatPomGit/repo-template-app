@@ -225,7 +225,7 @@ class ContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "output.json"
             result = subprocess.run(
-                [sys.executable, str(ROOT / "src/example_cli.py"), "--output", str(out)],
+                [sys.executable, str(ROOT / "src/desktop/example_cli.py"), "--output", str(out)],
                 text=True, capture_output=True, timeout=10,
             )
             self.assertEqual(0, result.returncode, result.stderr)

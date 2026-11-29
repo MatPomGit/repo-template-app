@@ -1,9 +1,7 @@
 # Kod źródłowy
 
-Docelowy układ zależy od platformy; ten katalog nie zawiera działającego produktu.
-W przypadku UPM poprawnym korzeniem może być `Runtime/` i `Editor/`, dla Androida `app/src`, dla web `src/`, a dla Pythona `src/<package>/`.
-Pozostań przy jednym kanonicznym właścicielu źródeł.
+Wszystkie warianty aplikacji rozwijaj w jednej gałęzi `main`: `src/desktop/`, `src/android/`, `src/web/`. Twórz wyłącznie potrzebne katalogi; współdzielony kod umieszczaj w `src/common/` tylko wtedy, gdy jest potrzebny. Natywny układ projektu umieść wewnątrz katalogu platformy.
 
 ## Referencyjny CLI
 
-`example_cli.py` zapisuje deterministyczny, jawnie syntetyczny rekord w formacie `contracts/events.schema.json`. Przykład nie odczytuje urządzeń, nie wykonuje pomiarów i nie stanowi implementacji interfejsu konkretnej aplikacji. Test dymny uruchamia kod w osobnym procesie i waliduje zapisany JSON.
+`desktop/example_cli.py` zapisuje deterministyczny, jawnie syntetyczny rekord w formacie `config/events.schema.json`. Nie odczytuje urządzeń ani nie wykonuje pomiarów.
