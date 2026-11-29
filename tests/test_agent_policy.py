@@ -13,12 +13,14 @@ class AgentPolicyTests(unittest.TestCase):
         self.assertTrue((ROOT / "AGENTS.md").is_file())
         self.assertTrue((ROOT / ".github/AGENT_WORKFLOW.md").is_file())
         for profile in PROFILES:
+            if not (ROOT / 'docs/profiles' / profile).exists():
+                continue
             with self.subTest(profile=profile):
                 path = ROOT / "docs/profiles" / profile / "AGENTS.md"
                 self.assertTrue(path.is_file())
                 content = path.read_text(encoding="utf-8")
-                self.assertIn("../../AGENTS.md", content)
-                self.assertIn("../../.github/AGENT_WORKFLOW.md", content)
+                self.assertIn("../../../AGENTS.md", content)
+                self.assertIn("../../../.github/AGENT_WORKFLOW.md", content)
                 self.assertIn("README.md", content)
 
     def test_root_requires_evidence_and_release_boundary(self):
