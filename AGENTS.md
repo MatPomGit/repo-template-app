@@ -79,5 +79,6 @@ Aktualizuj ARCHITECTURE.md wraz ze zmianami architektury; szczegóły w docs/arc
 
 Jeśli GUI jest potrzebne, twórz prosty, surowy interfejs: standardowe kontrolki, neutralne kolory, zwarty układ i czytelne statusy/logi. Okno desktopowe domyślnie ok. 760×530 px (wzorzec AutoCzat), skalowalne; bez wymuszonej maksymalizacji, ozdobników i nadmiaru paneli. Dopasuj rozmiar do zadania, DPI i dostępności; nie blokuj uzasadnionych wyjątków.
 
-Zaznacz kryterium ROADMAP dopiero po weryfikacji z odnośnikiem do rzeczywistego dowodu (Issue, PR, commit lub CI); po utracie ważności cofnij zaznaczenie. Nie wpisuj procentów ręcznie. Przed zakończeniem uruchom `python scripts/roadmap_progress.py`, `python scripts/validate_documentation.py`, walidator scaffold i adekwatne testy. Respektuj limity Unicode z config/documentation-policy.json; skracaj powtórzenia, nie zwiększaj limitów automatycznie. Nigdy nie skracaj wymaganych tekstów prawnych.
+Zaznacz ROADMAP tylko po weryfikacji z dowodem; cofaj nieaktualne oznaczenia. Przed zakończeniem uruchom roadmap_progress.py, walidatory i testy. Respektuj limity dokumentacji oraz teksty prawne.
 
+Aplikacje Python uruchamiaj przez `python run.py`: lokalne `.venv`, automatyczna instalacja przypiętych zależności runtime przy pierwszym starcie i po zmianie manifestu; bez globalnego pip, sudo ani płatnych usług. Błędy instalacji blokują start. SDK i sterowniki systemowe wymagają jawnych warunków; w innych technologiach używaj odpowiednika izolacji.
