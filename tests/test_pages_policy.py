@@ -188,18 +188,18 @@ class PagesPolicyTests(unittest.TestCase):
     def test_built_site_rejects_injected_theme_asset(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
-            (root / "site/js").mkdir(parents=True)
-            (root / "site/index.html").write_text("<h1>Public</h1>", encoding="utf-8")
-            (root / "site/js/unreviewed.js").write_text("alert(1)", encoding="utf-8")
+            (root / "build/site/js").mkdir(parents=True)
+            (root / "build/site/index.html").write_text("<h1>Public</h1>", encoding="utf-8")
+            (root / "build/site/js/unreviewed.js").write_text("alert(1)", encoding="utf-8")
             self.assertIn("PAGES BUILD UNEXPECTED FILE: js/unreviewed.js",
                           check_built_site(root))
 
     def test_built_site_rejects_tampered_pinned_asset(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
-            (root / "site/js").mkdir(parents=True)
-            (root / "site/index.html").write_text("<h1>Public</h1>", encoding="utf-8")
-            (root / "site/js/base.js").write_text("/* different */", encoding="utf-8")
+            (root / "build/site/js").mkdir(parents=True)
+            (root / "build/site/index.html").write_text("<h1>Public</h1>", encoding="utf-8")
+            (root / "build/site/js/base.js").write_text("/* different */", encoding="utf-8")
             self.assertIn("PAGES BUILD THEME HASH MISMATCH: js/base.js",
                           check_built_site(root))
 
@@ -207,7 +207,7 @@ class PagesPolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
             (root / "build/site").mkdir(parents=True)
-            (root / "site/index.html").write_text(
+            (root / "build/site/index.html").write_text(
                 '<script src="https://cdn.example.org/script.js"></script>',
                 encoding="utf-8")
             self.assertIn("PAGES BUILD UNAPPROVED SCRIPT: index.html",
@@ -217,7 +217,7 @@ class PagesPolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
             (root / "build/site").mkdir(parents=True)
-            (root / "site/index.html").write_text(
+            (root / "build/site/index.html").write_text(
                 '<script>\nvar base_url = ".",\nshortcuts = '
                 '{"help": 191, "next": 78, "previous": 80, "search": 83};'
                 '</script><h1>Public</h1>', encoding="utf-8")
@@ -227,7 +227,7 @@ class PagesPolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
             (root / "build/site").mkdir(parents=True)
-            (root / "site/index.html").write_text(
+            (root / "build/site/index.html").write_text(
                 '<button onclick="alert(1)">X</button>', encoding="utf-8")
             self.assertIn("PAGES BUILD EVENT HANDLER: index.html",
                           check_built_site(root))
@@ -273,7 +273,7 @@ class PagesPolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
             (root / "build/site").mkdir(parents=True)
-            (root / "site/index.html").write_text(
+            (root / "build/site/index.html").write_text(
                 '<form><input type="search" id="mkdocs-search-query"></form>',
                 encoding="utf-8")
             self.assertEqual([], check_built_site(root))
@@ -282,7 +282,7 @@ class PagesPolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
             (root / "build/site").mkdir(parents=True)
-            (root / "site/index.html").write_text(
+            (root / "build/site/index.html").write_text(
                 '<form action="https://elsewhere.example/" method="post"></form>',
                 encoding="utf-8")
             self.assertIn("PAGES BUILD ACTIVE TAG: index.html",
