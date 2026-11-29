@@ -59,29 +59,22 @@ Dla pełnych kroków użyj [.github/AGENT_WORKFLOW.md](.github/AGENT_WORKFLOW.md
 
 Po scaleniu sprawdź aktualny `main`, zachowaj raport w Issue/PR oraz zwolnij tylko własne lease i zasoby po weryfikacji. Nigdy nie usuwaj niezmergowanych commitów, nieznanych worktree ani cudzych procesów. Przy blokadzie opisz w istniejącym Issue dokładny warunek wznowienia i wykonaj inne bezpieczne prace.
 
-## 7. Dokumentacja i budżety znaków
-
-Przed rozbudową aplikacji przeczytaj [standard dokumentacji](docs/documentation.md) i mapę [architektury](docs/architecture/README.md). `ARCHITECTURE.md` ma pozostać krótkim, kanonicznym przeglądem, ADR zapisują uzasadnienia decyzji, `SECURITY.md` wskazuje prawdziwy kanał zgłaszania luk, a `CODE_OF_CONDUCT.md`, `GOVERNANCE.md` i `SUPPORT.md` odpowiadają za inne, odrębne obszary. Nie kopiuj tej samej treści do kilku dokumentów.
-
-Limity są zapisane w [polityce](config/documentation-policy.json) i sprawdzane przez `python scripts/validate_documentation.py`, także w walidacji CI. **Nie zwiększaj limitu tylko po to, aby ukryć redundancję.** Przy pierwszej implementacji zmień deklaracje scaffold na rzeczywiste komponenty, kontrakty, przepływy, model zagrożeń i dowody. Nie zmyślaj uruchomienia, wsparcia ani gotowości bezpieczeństwa.
-
-## 8. Zasady GitHub Pages
+## 7. Zasady GitHub Pages
 
 **Nigdy nie publikuj `docs/` ani instrukcji agentowych jako strony.** Materiały dla odwiedzających umieszczaj wyłącznie w odrębnym `site/`; dopuszczenie każdego pliku wymaga wpisu do `config/pages-policy.json`. Przed zmianą sprawdź [politykę Pages](docs/pages.md) i uruchom `python scripts/validate_pages.py`.
 
 Na stronie nie wolno umieszczać poleceń dla agentów, promptów, uwag redakcyjnych, instrukcji dla autora ani wskazówek uczestnictwa w rozwoju repozytorium. **Prywatne repozytorium nie gwarantuje prywatności GitHub Pages.** Publikacja wymaga osobnego przeglądu treści i plików wyjściowych oraz potwierdzonej zgody. Nie ustawiaj automatycznej publikacji po merge.
 
-## 9. Profile platformowe
+## 8. Profile platformowe
 
 Przeczytaj lokalne `AGENTS.md` **tylko dla profili rzeczywiście objętych zadaniem**, wraz z ich `README.md`: [Android](docs/profiles/android/AGENTS.md), [Desktop](docs/profiles/desktop/AGENTS.md), [Sensor](docs/profiles/sensor/AGENTS.md), [Unity](docs/profiles/unity/AGENTS.md), [Web](docs/profiles/web/AGENTS.md). Profil jest wskazówką implementacyjną, a nie certyfikatem urządzenia ani poleceniem instalacji pięciu SDK.
 
-## KISS i SemVer
+## Struktura, architektura i postęp
 
-Preferuj minimalne API, intuicyjną obsługę i proste wartości domyślne. Nie dodawaj frameworków, zależności ani konfiguracji bez mierzalnej potrzeby. SemVer jest obowiązkowy dla każdego komponentu; testy odczytują bieżącą wersję z kanonicznego manifestu i sprawdzają format, spójność i zachowanie zamiast stałego numeru wydania. Stałe wartości w izolowanych fixture negatywnych i pinach reprodukcyjnych są dopuszczalne. Apache-2.0 obejmuje własne materiały szablonu; zachowaj prawa osób trzecich i osobną bramkę wydania.
+Zachowaj `src/`, `tests/`, `scripts/`, `docs/`, `site/` i `.github/`; kod produkcyjny umieszczaj w src, testy w tests, narzędzia pomocnicze w scripts, dokumentację techniczną w docs, wyłącznie zatwierdzone materiały publiczne w site. Konfigurację przechowuj w config, bez powielania i pustych katalogów. Nie twórz BACKLOG.md, TODO.md ani CONTRIBUTING.md.
 
-## Struktura KISS
-Twórz katalogi wyłącznie dla rzeczywistych artefaktów. Kod: `src/`, testy i dane syntetyczne: `tests/`, skrypty: `scripts/`, konfiguracja i kontrakty: `config/`, dokumentacja i profile: `docs/`, źródła witryny: `site/`, wynik: `build/site/` (ignorowany). Nie twórz pustych katalogów ani osobnych archiwów audytów. Zachowuj tylko potrzebne profile w projektach pochodnych.
+Przed zadaniem przeczytaj README.md, ARCHITECTURE.md, ROADMAP.md i PROJECT_STATE.yaml. Wybierz istniejące Issue/PR według najwcześniejszego nieukończonego etapu M0–M7, z uwzględnieniem pilnych usterek i zależności. Nie twórz nowych zadań, jeśli istnieją równoważne. ROADMAP zawiera kryteria, Issues zadania, Milestones wydania, PROJECT_STATE stan operacyjny, CHANGELOG zmiany użytkowe.
 
-## Postęp i dojrzałość
+Aktualizuj ARCHITECTURE.md w tym samym PR co zmiana granic, modułów, zależności, interfejsów lub przepływu danych; szczegóły pozostaw w docs/architecture i uzasadnienia w ADR. Rozróżniaj stan wdrożony i planowany. Aktualizuj README przy zmianie użytkowej, CHANGELOG pod Unreleased, kontrakty i dokumentację wraz z kodem. Stosuj KISS, minimalne API, intuicyjną obsługę i proste domyślne wartości; zależności dodawaj tylko z uzasadnieniem. SemVer niezależny od M; testy odczytują wersję z kanonicznego manifestu, nie utrwalają bieżącego numeru (wyjątek: piny reprodukcyjne i negatywne fixture). Zachowaj Apache-2.0 dla własnych materiałów szablonu oraz prawa osób trzecich.
 
-Czytaj `ROADMAP.md` przed wyborem zadania. Kryteria M0–M7 zaznaczaj wyłącznie z dowodem. Zadania: GitHub Issues/Milestones. Uruchom `python scripts/roadmap_progress.py`. Nie zapisuj procentów ręcznie ani nie wyprowadzaj SemVer z etapu M. Nie twórz BACKLOG.md/TODO.md. `PROJECT_STATE.yaml` pozostaje stanem operacyjnym.
+Zaznacz kryterium ROADMAP dopiero po weryfikacji z odnośnikiem do rzeczywistego dowodu (Issue, PR, commit lub CI); po utracie ważności cofnij zaznaczenie. Nie wpisuj procentów ręcznie. Przed zakończeniem uruchom `python scripts/roadmap_progress.py`, `python scripts/validate_documentation.py`, walidator scaffold i adekwatne testy. Respektuj limity Unicode z config/documentation-policy.json; skracaj powtórzenia, nie zwiększaj limitów automatycznie. Nigdy nie skracaj wymaganych tekstów prawnych.
