@@ -67,7 +67,7 @@ Na stronie nie wolno umieszczać poleceń dla agentów, promptów, uwag redakcyj
 
 ## 8. Profile platformowe
 
-Przeczytaj lokalne `AGENTS.md` **tylko dla profili rzeczywiście objętych zadaniem**, wraz z ich `README.md`: [Android](docs/profiles/android/AGENTS.md), [Desktop](docs/profiles/desktop/AGENTS.md), [Sensor](docs/profiles/sensor/AGENTS.md), [Unity](docs/profiles/unity/AGENTS.md), [Web](docs/profiles/web/AGENTS.md). Profil jest wskazówką implementacyjną, a nie certyfikatem urządzenia ani poleceniem instalacji pięciu SDK.
+Przeczytaj lokalne `AGENTS.md` **tylko dla profili rzeczywiście objętych zadaniem**, wraz z ich `README.md`: [Android](docs/profiles/android/AGENTS.md), [Desktop](docs/profiles/desktop/AGENTS.md), [Sensor](docs/profiles/sensor/AGENTS.md), [Unity](docs/profiles/unity/AGENTS.md), [Web](docs/profiles/web/AGENTS.md). Profil nie jest certyfikatem urządzenia ani nakazem instalacji SDK.
 
 ## Struktura, architektura i postęp
 
@@ -77,8 +77,10 @@ Przed zadaniem przeczytaj README.md, ARCHITECTURE.md, ROADMAP.md i PROJECT_STATE
 
 Aktualizuj ARCHITECTURE.md wraz ze zmianami architektury; szczegóły w docs/architecture, decyzje w ADR. Rozróżniaj stan wdrożony i planowany. Aktualizuj README, CHANGELOG (Unreleased), kontrakty i dokumentację wraz z kodem. KISS: minimalne API, intuicyjna obsługa i najprostsza architektura; nie dodawaj warstw, frameworków, zależności, konfiguracji ani modułów na zapas. Uzasadniaj złożoność. Testy nie blokują uzasadnionych katalogów. Aktualizuj obowiązkowy `docs/runbook.md`. SemVer niezależny od M; testy odczytują wersję z manifestu (wyjątek: piny reprodukcyjne i negatywne fixture). Zachowaj Apache-2.0 i prawa osób trzecich.
 
-Jeśli GUI jest potrzebne, twórz prosty, surowy interfejs: standardowe kontrolki, neutralne kolory, zwarty układ i czytelne statusy/logi. Okno desktopowe domyślnie ok. 760×530 px (wzorzec AutoCzat), skalowalne; bez wymuszonej maksymalizacji, ozdobników i nadmiaru paneli. Dopasuj rozmiar do zadania, DPI i dostępności; nie blokuj uzasadnionych wyjątków.
+Jeśli GUI jest potrzebne, twórz prosty, surowy interfejs: standardowe kontrolki, neutralne kolory, zwarty układ i czytelne statusy/logi. Okno desktopowe domyślnie ok. 760×530 px (wzorzec AutoCzat), skalowalne; bez wymuszonej maksymalizacji, ozdobników i nadmiaru paneli. Uwzględnij zadanie, DPI i dostępność.
 
 Zaznacz ROADMAP tylko po weryfikacji z dowodem; cofaj nieaktualne oznaczenia. Przed zakończeniem uruchom roadmap_progress.py, walidatory i testy. Respektuj limity dokumentacji oraz teksty prawne.
 
 Aplikacje Python uruchamiaj przez `python run.py`: lokalne `.venv`, automatyczna instalacja przypiętych zależności runtime przy pierwszym starcie i po zmianie manifestu; bez globalnego pip, sudo ani płatnych usług. Błędy instalacji blokują start. SDK i sterowniki systemowe wymagają jawnych warunków; w innych technologiach używaj odpowiednika izolacji.
+
+Rzeczywista aparatura: `MatPomGit/devices` jako kanon; [kontrakt](docs/hardware.md).
