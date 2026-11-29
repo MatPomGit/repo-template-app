@@ -146,7 +146,13 @@ def scan_security(root: Path) -> list[str]:
         parts = [s.lower() for s in rel.parts]
         basename = rel.name.lower()
         if (
-            any(s in BAD_SEGMENTS for s in parts[:-1])
+            any(
+                s in BAD_SEGMENTS and not (
+                    s == "raw" and parts[:2] == ["src", "android"]
+                    and i > 1 and parts[i - 1] == "res"
+                )
+                for i, s in enumerate(parts[:-1])
+            )
             or basename == ".env"
             or (basename.startswith(".env.") and basename != ".env.example")
             or file.suffix.lower() in {".pem", ".p12", ".pfx", ".key"}

@@ -23,10 +23,10 @@ python -m pip install -r requirements-ci.txt
 python scripts/validate_repository.py --phase scaffold
 python -m unittest discover -s tests -v
 # Po skonfigurowaniu aplikacji można wykonać smoke test CLI:
-python src/example_cli.py --output outputs/example.synthetic.json
+python src/desktop/example_cli.py --output outputs/example.synthetic.json
 ```
 
-Konfiguracja metadanych: `python scripts/init_app.py --help`. Wzorcowe CLI `src/example_cli.py` emituje wyłącznie zdarzenie syntetyczne; nie jest aplikacją produkcyjną ani adapterem sprzętu.
+Konfiguracja metadanych: `python scripts/init_app.py --help`. Wzorcowe CLI `src/desktop/example_cli.py` emituje wyłącznie zdarzenie syntetyczne; nie jest aplikacją produkcyjną ani adapterem sprzętu.
 
 Rozpocznij od [TEMPLATE_SETUP.md](TEMPLATE_SETUP.md). Strukturę dokumentów oraz automatyczne limity znaków opisuje [standard dokumentacji](docs/documentation.md). Architektura, zagrożenia i ADR pozostają w stanie scaffold do czasu opracowania rzeczywistego projektu. Strona Pages jest opcjonalna i korzysta tylko z odrębnego `site/`; nie jest bazą danych. Jej publikacja wymaga osobnego zatwierdzenia. Zobacz [politykę Pages](docs/pages.md).
 

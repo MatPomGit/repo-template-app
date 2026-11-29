@@ -107,6 +107,33 @@ class ContractTests(unittest.TestCase):
             self.assertTrue(any("UNSAFE TRACKED PATH: data/raw/participants.csv" in e
                                 for e in check(root)))
 
+    def test_new_source_and_optional_directories_allowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.fixture(Path(tmp))
+            for rel in (
+                "src/desktop/widgets/example.py",
+                "src/android/app/src/main/res/raw/example.json",
+                "src/web/assets/example.js",
+                "src/common/models/example.py",
+                "src/experimental/example.py",
+                "examples/example.py",
+                "tests/platforms/example.py",
+                "docs/platforms/example.md",
+            ):
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("{}", encoding="utf-8")
+            self.assertEqual([], check(root, "scaffold"))
+
+    def test_android_private_data_still_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.fixture(Path(tmp))
+            rel = "src/android/data/raw/example.json"
+            path = root / rel
+            path.parent.mkdir(parents=True)
+            path.write_text("{}", encoding="utf-8")
+            self.assertIn("UNSAFE TRACKED PATH: " + rel, check(root))
+
     def test_secret_pattern_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
@@ -225,7 +252,7 @@ class ContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "output.json"
             result = subprocess.run(
-                [sys.executable, str(ROOT / "src/example_cli.py"), "--output", str(out)],
+                [sys.executable, str(ROOT / "src/desktop/example_cli.py"), "--output", str(out)],
                 text=True, capture_output=True, timeout=10,
             )
             self.assertEqual(0, result.returncode, result.stderr)

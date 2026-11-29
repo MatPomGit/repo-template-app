@@ -1,6 +1,6 @@
 # Komponenty i interfejsy
 
-**Status: NOT_DEFINED.** Szablon nie deklaruje produkcyjnej architektury aplikacji. Referencyjne `src/example_cli.py` jest przykładem syntetycznym.
+**Status: NOT_DEFINED.** Szablon nie deklaruje produkcyjnej architektury aplikacji. Referencyjne `src/desktop/example_cli.py` jest przykładem syntetycznym.
 
 ## Gdy pojawi się pierwszy moduł
 
