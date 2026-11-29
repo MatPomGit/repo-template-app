@@ -41,6 +41,8 @@ jobs:
         run: python -m pip check
       - name: Validate structure, JSON Schema, metadata, authorship and secrets
         run: python scripts/validate_repository.py --phase scaffold
+      - name: Report roadmap maturity
+        run: python scripts/roadmap_progress.py
       - name: Validate public Pages content and boundary
         run: python scripts/validate_pages.py
       - name: Build isolated Pages without deployment

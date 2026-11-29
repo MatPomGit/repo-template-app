@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 from validate_documentation import check_documentation
+from roadmap_progress import check_roadmap
 from validate_pages import check_pages
 
 try:
@@ -33,6 +34,7 @@ except ImportError as exc:
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_KIND = "app"
 REQUIRED = (
+    "ROADMAP.md", "scripts/roadmap_progress.py", "tests/test_roadmap.py",
     "README.md", "AGENTS.md", "ARCHITECTURE.md", "PROJECT_STATE.yaml",
     "CODE_OF_CONDUCT.md", "GOVERNANCE.md", "SUPPORT.md",
     "SECURITY.md", "LICENSE", "CITATION.cff",
@@ -322,6 +324,7 @@ def check(root: Path = ROOT, phase: str = "scaffold", evidence: Path | None = No
     if not isinstance(c.get("source_paths"), list) or not c.get("source_paths"):
         errors.append("SOURCES: non-empty source_paths required")
     validate_schema(root, schema, errors)
+    errors.extend(check_roadmap(root))
     errors.extend(check_documentation(root))
     errors.extend(check_pages(root))
     errors.extend(scan_security(root))
