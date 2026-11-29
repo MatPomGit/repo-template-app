@@ -32,7 +32,7 @@ python -m pip check
 python -m unittest discover -s tests -v
 ```
 
-Instalację zależności walidatora wykonuj tylko w dozwolonym, izolowanym środowisku. Dla docelowego projektu dodaj test uruchomienia rzeczywistej aplikacji, instalacji, integracji i kompatybilności z wymaganymi wersjami. `src/example_cli.py` i `examples/event.synthetic.json` są **tylko danymi syntetycznymi** i nie zastępują badań na aparaturze.
+Instalację zależności walidatora wykonuj tylko w dozwolonym, izolowanym środowisku. Dla docelowego projektu dodaj test uruchomienia rzeczywistej aplikacji, instalacji, integracji i kompatybilności z wymaganymi wersjami. `src/example_cli.py` i `tests/fixtures/event.synthetic.json` są **tylko danymi syntetycznymi** i nie zastępują badań na aparaturze.
 
 Zapisz pełne SHA, polecenie, system/runtime, wynik, identyfikator uruchomienia, istotne ograniczenia oraz stan każdej kontroli. Nie sklejaj stanów `NOT_RUN`, `UNAVAILABLE` i `PASS`. Po każdej zmianie HEAD sprawdź, które dowody są już nieaktualne, i ponów odpowiednie kontrole.
 
@@ -40,7 +40,7 @@ Recenzent ma ocenić finalny diff i ryzyka, wskazać SHA, faktyczne ustalenia i 
 
 ## D. Integracja, wydanie i wdrożenie
 
-GitHub Pages korzysta wyłącznie z jawnie zatwierdzonego `pages/`, nigdy z `docs/`. Weryfikuj listę `config/pages-policy.json`, brak notatek redakcyjnych, instrukcji dla agentów i prywatnych danych, uruchom `python scripts/validate_pages.py` oraz ręcznie sprawdź wynikowy HTML. Publikacja wymaga odrębnej zgody, szczególnie dla repozytorium prywatnego.
+GitHub Pages korzysta wyłącznie z jawnie zatwierdzonego `site/`, nigdy z `docs/`. Weryfikuj listę `config/pages-policy.json`, brak notatek redakcyjnych, instrukcji dla agentów i prywatnych danych, uruchom `python scripts/validate_pages.py` oraz ręcznie sprawdź wynikowy HTML. Publikacja wymaga odrębnej zgody, szczególnie dla repozytorium prywatnego.
 
 1. Przed merge odśwież `main`, aktualny PR HEAD, checks, komentarze i status review; porównaj finalny diff. Uwzględnij kontrolę WIP, zakres zgody właściciela, ryzyko R0-R3 oraz rzeczywiste ograniczenia rulesetów. Nie używaj administracyjnego bypassu do obejścia kontroli.
 2. Scalenie wykonaj dopiero przy spełnieniu obowiązujących bramek i uprawnień. Zgoda na edycję kodu lub obecność autora w historii nie stanowią automatycznie autoryzacji wdrożenia hosta. Jeżeli narzędzie nie pozwala wykonać potrzebnej operacji, wskaż `UNAVAILABLE`, zamiast udawać, że się udała.
@@ -70,4 +70,4 @@ Jeśli zadanie wymaga osoby uprawnionej, w **istniejącym** Issue opisz `WAITING
 
 `app-*` utrzymuje kod aplikacji i publiczne API, `lib-*` własną implementację biblioteki, `msc-*` utrwalone zależności badania. Research Autopilot steruje uprawnioną orkiestracją, a HomeServer zapewnia infrastrukturę, nie drugi kontroler. Szczegółowa polityka HomeServera obowiązuje tylko tam, gdzie agent rzeczywiście wykonuje czynności hostowe.
 
-Instrukcje platform są lokalne: [Android](../profiles/android/AGENTS.md), [Desktop](../profiles/desktop/AGENTS.md), [Sensor](../profiles/sensor/AGENTS.md), [Unity](../profiles/unity/AGENTS.md), [Web](../profiles/web/AGENTS.md). Wykonuj wyłącznie testy adekwatne do wybranego profilu. Samo istnienie wskazówki nie oznacza dostępności SDK ani pomiaru sprzętowego.
+Instrukcje platform są lokalne: [Android](../docs/profiles/android/AGENTS.md), [Desktop](../docs/profiles/desktop/AGENTS.md), [Sensor](../docs/profiles/sensor/AGENTS.md), [Unity](../docs/profiles/unity/AGENTS.md), [Web](../docs/profiles/web/AGENTS.md). Wykonuj wyłącznie testy adekwatne do wybranego profilu. Samo istnienie wskazówki nie oznacza dostępności SDK ani pomiaru sprzętowego.

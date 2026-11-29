@@ -14,7 +14,7 @@ class AgentPolicyTests(unittest.TestCase):
         self.assertTrue((ROOT / ".github/AGENT_WORKFLOW.md").is_file())
         for profile in PROFILES:
             with self.subTest(profile=profile):
-                path = ROOT / "profiles" / profile / "AGENTS.md"
+                path = ROOT / "docs/profiles" / profile / "AGENTS.md"
                 self.assertTrue(path.is_file())
                 content = path.read_text(encoding="utf-8")
                 self.assertIn("../../AGENTS.md", content)

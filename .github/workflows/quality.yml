@@ -46,6 +46,6 @@ jobs:
       - name: Build isolated Pages without deployment
         run: python -m mkdocs build --strict
       - name: Audit rendered public Pages
-        run: python scripts/validate_pages.py --site-dir site
+        run: python scripts/validate_pages.py --site-dir build/site
       - name: Run unit, smoke and negative tests
         run: python -m unittest discover -s tests -v

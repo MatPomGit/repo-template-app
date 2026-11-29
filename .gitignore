@@ -15,7 +15,7 @@ __pycache__/
 .DS_Store
 build/
 dist/
-site/
+/build/
 outputs/
 data/raw/
 data/processed/

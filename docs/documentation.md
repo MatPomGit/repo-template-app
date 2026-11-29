@@ -14,7 +14,7 @@
 - [GOVERNANCE](../GOVERNANCE.md): role, proces podejmowania decyzji, odpowiedzialność.
 - [SUPPORT](../SUPPORT.md): sposób uzyskiwania pomocy i zgłaszania awarii.
 - [Runbook](operations/runbook.md): instalacja operacyjna, diagnostyka, rollback, bez sekretów.
-- [GitHub Pages](pages.md): odrębne `pages/`, tylko materiały publiczne, bez instrukcji agentowych i uwag redakcyjnych.
+- [GitHub Pages](pages.md): odrębne `site/`, tylko materiały publiczne, bez instrukcji agentowych i uwag redakcyjnych.
 
 ## Budżet znaków
 
@@ -26,9 +26,9 @@ Maszynowym źródłem limitów jest [config/documentation-policy.json](../config
 | `SECURITY.md`, główna procedura agentów | 10 000 |
 | Rozdziały architektury i model zagrożeń | 8 500 |
 | `CODE_OF_CONDUCT.md`, `SUPPORT.md`, pojedynczy ADR (także nowy) | 6 000–6 500 |
-| Lokalne `profiles/*/AGENTS.md` | 3 000 |
+| Lokalne `docs/profiles/*/AGENTS.md` | 3 000 |
 | Pozostałe dokumenty `docs/` bez własnego limitu | 10 000 |
-| Strony `pages/**/*.md` | 6 000 |
+| Strony `site/**/*.md` | 6 000 |
 
 Sprawdzaj limity poleceniem `python scripts/validate_documentation.py`. Ta sama kontrola jest częścią walidatora repozytorium i testów CI. Przekroczenie limitu to **FAIL** z nazwą pliku i liczbą znaków.
 
@@ -36,7 +36,7 @@ Sprawdzaj limity poleceniem `python scripts/validate_documentation.py`. Ta sama 
 
 **Scaffold:** zachowaj informację `NOT_DEFINED`, `NOT_ASSESSED` lub `NOT_DEPLOYED`. Nie przedstawiaj pytań kontrolnych jako wykonanych testów.
 
-**Publiczna witryna:** redaguj wyłącznie w `pages/`, nigdy w `docs/`. Zapisz każdy zasób na allowliście, usuń instrukcje wewnętrzne, przejrzyj render i widoczność strony. [Polityka Pages](pages.md).
+**Publiczna witryna:** redaguj wyłącznie w `site/`, nigdy w `docs/`. Zapisz każdy zasób na allowliście, usuń instrukcje wewnętrzne, przejrzyj render i widoczność strony. [Polityka Pages](pages.md).
 
 **Pierwszy działający moduł:** uaktualnij README, diagram i tabelę faktycznych modułów, ich API i zależności, obsługiwane platformy oraz testy. Usuń nieaktualne fragmenty szablonowe z zakresu wdrożonej funkcji.
 
