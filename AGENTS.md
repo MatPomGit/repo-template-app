@@ -67,14 +67,17 @@ Limity są zapisane w [polityce](config/documentation-policy.json) i sprawdzane 
 
 ## 8. Zasady GitHub Pages
 
-**Nigdy nie publikuj `docs/` ani instrukcji agentowych jako strony.** Materiały dla odwiedzających umieszczaj wyłącznie w odrębnym `pages/`; dopuszczenie każdego pliku wymaga wpisu do `config/pages-policy.json`. Przed zmianą sprawdź [politykę Pages](docs/pages.md) i uruchom `python scripts/validate_pages.py`.
+**Nigdy nie publikuj `docs/` ani instrukcji agentowych jako strony.** Materiały dla odwiedzających umieszczaj wyłącznie w odrębnym `site/`; dopuszczenie każdego pliku wymaga wpisu do `config/pages-policy.json`. Przed zmianą sprawdź [politykę Pages](docs/pages.md) i uruchom `python scripts/validate_pages.py`.
 
 Na stronie nie wolno umieszczać poleceń dla agentów, promptów, uwag redakcyjnych, instrukcji dla autora ani wskazówek uczestnictwa w rozwoju repozytorium. **Prywatne repozytorium nie gwarantuje prywatności GitHub Pages.** Publikacja wymaga osobnego przeglądu treści i plików wyjściowych oraz potwierdzonej zgody. Nie ustawiaj automatycznej publikacji po merge.
 
 ## 9. Profile platformowe
 
-Przeczytaj lokalne `AGENTS.md` **tylko dla profili rzeczywiście objętych zadaniem**, wraz z ich `README.md`: [Android](profiles/android/AGENTS.md), [Desktop](profiles/desktop/AGENTS.md), [Sensor](profiles/sensor/AGENTS.md), [Unity](profiles/unity/AGENTS.md), [Web](profiles/web/AGENTS.md). Profil jest wskazówką implementacyjną, a nie certyfikatem urządzenia ani poleceniem instalacji pięciu SDK.
+Przeczytaj lokalne `AGENTS.md` **tylko dla profili rzeczywiście objętych zadaniem**, wraz z ich `README.md`: [Android](docs/profiles/android/AGENTS.md), [Desktop](docs/profiles/desktop/AGENTS.md), [Sensor](docs/profiles/sensor/AGENTS.md), [Unity](docs/profiles/unity/AGENTS.md), [Web](docs/profiles/web/AGENTS.md). Profil jest wskazówką implementacyjną, a nie certyfikatem urządzenia ani poleceniem instalacji pięciu SDK.
 
 ## KISS i SemVer
 
 Preferuj minimalne API, intuicyjną obsługę i proste wartości domyślne. Nie dodawaj frameworków, zależności ani konfiguracji bez mierzalnej potrzeby. SemVer jest obowiązkowy dla każdego komponentu; testy odczytują bieżącą wersję z kanonicznego manifestu i sprawdzają format, spójność i zachowanie zamiast stałego numeru wydania. Stałe wartości w izolowanych fixture negatywnych i pinach reprodukcyjnych są dopuszczalne. Apache-2.0 obejmuje własne materiały szablonu; zachowaj prawa osób trzecich i osobną bramkę wydania.
+
+## Struktura KISS
+Twórz katalogi wyłącznie dla rzeczywistych artefaktów. Kod: `src/`, testy i dane syntetyczne: `tests/`, skrypty: `scripts/`, konfiguracja i kontrakty: `config/`, dokumentacja i profile: `docs/`, źródła witryny: `site/`, wynik: `build/site/` (ignorowany). Nie twórz pustych katalogów ani osobnych archiwów audytów. Zachowuj tylko potrzebne profile w projektach pochodnych.

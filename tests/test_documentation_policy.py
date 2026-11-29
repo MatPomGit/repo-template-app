@@ -18,7 +18,7 @@ class DocumentationPolicyTests(unittest.TestCase):
         shutil.copytree(
             ROOT, destination, dirs_exist_ok=True,
             ignore=shutil.ignore_patterns(".git", ".venv", ".venv-ci",
-                                          "__pycache__", "site", "outputs"),
+                                          "__pycache__", "build", "outputs"),
         )
         return destination
 

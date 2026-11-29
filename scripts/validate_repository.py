@@ -41,12 +41,9 @@ REQUIRED = (
     ".github/PULL_REQUEST_TEMPLATE.md", ".github/ISSUE_TEMPLATE/work-item.md",
     ".github/workflows/quality.yml", "requirements-ci.txt",
     ".github/AGENT_WORKFLOW.md", "tests/test_agent_policy.py",
-    "profiles/android/AGENTS.md", "profiles/desktop/AGENTS.md",
-    "profiles/sensor/AGENTS.md", "profiles/unity/AGENTS.md",
-    "profiles/web/AGENTS.md",
     "config/component.json", "config/release-gate.json",
     "config/documentation-policy.json", "config/pages-policy.json",
-    "pages/index.md", "scripts/validate_pages.py", "tests/test_pages_policy.py",
+    "site/index.md", "scripts/validate_pages.py", "tests/test_pages_policy.py",
     "docs/index.md",
     "docs/documentation.md", "docs/architecture/README.md",
     "docs/architecture/components.md", "docs/architecture/data-flow.md",
@@ -58,8 +55,8 @@ REQUIRED = (
     "docs/dependencies.md", "docs/testing.md", "docs/installation.md",
     "docs/privacy.md", "docs/releases.md", "docs/pages.md",
     "docs/adr/0001-contract.md", "docs/hardware.md",
-    "src/README.md", "examples/README.md", "examples/event.synthetic.json",
-    "contracts/events.schema.json", "tests/test_contract.py",
+    "src/README.md", "tests/fixtures/event.synthetic.json",
+    "config/events.schema.json", "tests/test_contract.py",
     "scripts/validate_repository.py",
 )
 SEMVER = re.compile(
@@ -72,7 +69,7 @@ SHA40 = re.compile(r"^[0-9a-f]{40}$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 UTC_RFC3339 = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00)$")
 BAD_SEGMENTS = {"secrets", "credentials", "participants", "raw", "private", "processed-private"}
-IGNORED_DIRS = {".git", ".venv", ".venv-ci", "venv", "__pycache__", "node_modules", "dist", "build", "site", "outputs"}
+IGNORED_DIRS = {".git", ".venv", ".venv-ci", "venv", "__pycache__", "node_modules", "dist", "build", "outputs"}
 TEXT_SUFFIXES = {".md", ".py", ".json", ".yaml", ".yml", ".cff", ".toml", ".txt", ".ini", ".cfg", ".sh", ".ps1", ".xml"}
 TOKEN_PATTERNS = (
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),
@@ -237,8 +234,8 @@ def validate_schema(root: Path, schema: dict, errors: list[str]) -> None:
     if schema.get("additionalProperties") is not False:
         errors.append("CONTRACT: additionalProperties must be false")
     try:
-        event = load_json(root / "examples/event.synthetic.json", errors,
-                          "examples/event.synthetic.json")
+        event = load_json(root / "tests/fixtures/event.synthetic.json", errors,
+                          "tests/fixtures/event.synthetic.json")
         if event:
             validator = Draft202012Validator(schema, format_checker=FormatChecker())
             problems = list(validator.iter_errors(event))
@@ -277,8 +274,8 @@ def check(root: Path = ROOT, phase: str = "scaffold", evidence: Path | None = No
     c = load_json(root / "config/component.json", errors, "config/component.json")
     template_gate = load_json(root / "config/release-gate.json", errors,
                               "config/release-gate.json")
-    schema = load_json(root / "contracts/events.schema.json", errors,
-                       "contracts/events.schema.json")
+    schema = load_json(root / "config/events.schema.json", errors,
+                       "config/events.schema.json")
     state = load_yaml(root / "PROJECT_STATE.yaml", errors, "PROJECT_STATE.yaml")
     citation = load_yaml(root / "CITATION.cff", errors, "CITATION.cff")
     if errors:
@@ -320,7 +317,7 @@ def check(root: Path = ROOT, phase: str = "scaffold", evidence: Path | None = No
         errors.append("CITATION: title/manifest mismatch")
     if citation.get("version") != c.get("version"):
         errors.append("CITATION: version/manifest mismatch")
-    if c.get("export_contract") != "contracts/events.schema.json":
+    if c.get("export_contract") != "config/events.schema.json":
         errors.append("CONTRACT: export_contract path mismatch")
     if not isinstance(c.get("source_paths"), list) or not c.get("source_paths"):
         errors.append("SOURCES: non-empty source_paths required")

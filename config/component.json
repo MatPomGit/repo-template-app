@@ -14,7 +14,7 @@
   "source_paths": [
     "src"
   ],
-  "export_contract": "contracts/events.schema.json",
+  "export_contract": "config/events.schema.json",
   "equipment_refs": [],
   "hardware_required": false,
   "data_classification": "unassessed",

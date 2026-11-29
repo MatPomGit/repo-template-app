@@ -42,7 +42,7 @@ def initialise(root: Path, app_id: str, title: str, owner: str,
     citation_path = root / "CITATION.cff"
     readme_path = root / "README.md"
     mkdocs_path = root / "mkdocs.yml"
-    public_index = root / "pages/index.md"
+    public_index = root / "site/index.md"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("type") != "app":
         raise ValueError("not an app template")
@@ -86,7 +86,7 @@ def initialise(root: Path, app_id: str, title: str, owner: str,
         raise ValueError("README must start with an H1 heading")
     lines[0] = "# " + title.strip() + "\n"
     mkdocs = yaml.safe_load(mkdocs_path.read_text(encoding="utf-8"))
-    if not isinstance(mkdocs, dict) or mkdocs.get("docs_dir") != "pages":
+    if not isinstance(mkdocs, dict) or mkdocs.get("docs_dir") != "site":
         raise ValueError("MkDocs source must remain the isolated pages directory")
     index_lines = public_index.read_text(encoding="utf-8").splitlines(keepends=True)
     if not index_lines or not index_lines[0].startswith("# "):
