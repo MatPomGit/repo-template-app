@@ -35,7 +35,8 @@
     "docs/hardware.md": 9000,
     "docs/pages.md": 9000,
     "CHANGELOG.md": 15000,
-    "site/index.md": 6000
+    "site/index.md": 6000,
+    "ROADMAP.md": 12000
   },
   "glob_limits": {
     "docs/**/*.md": 10000,

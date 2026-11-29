@@ -81,3 +81,7 @@ Preferuj minimalne API, intuicyjną obsługę i proste wartości domyślne. Nie 
 
 ## Struktura KISS
 Twórz katalogi wyłącznie dla rzeczywistych artefaktów. Kod: `src/`, testy i dane syntetyczne: `tests/`, skrypty: `scripts/`, konfiguracja i kontrakty: `config/`, dokumentacja i profile: `docs/`, źródła witryny: `site/`, wynik: `build/site/` (ignorowany). Nie twórz pustych katalogów ani osobnych archiwów audytów. Zachowuj tylko potrzebne profile w projektach pochodnych.
+
+## Postęp i dojrzałość
+
+Czytaj `ROADMAP.md` przed wyborem zadania. Kryteria M0–M7 zaznaczaj wyłącznie z dowodem. Zadania: GitHub Issues/Milestones. Uruchom `python scripts/roadmap_progress.py`. Nie zapisuj procentów ręcznie ani nie wyprowadzaj SemVer z etapu M. Nie twórz BACKLOG.md/TODO.md. `PROJECT_STATE.yaml` pozostaje stanem operacyjnym.
