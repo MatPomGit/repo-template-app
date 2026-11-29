@@ -29,3 +29,7 @@ Dla **każdej** aplikacji potomnej używaj [wytycznych GitHub Pages](docs/pages.
 ## Domyślna licencja i prostota
 
 Materiały własne szablonu są licencjonowane na Apache-2.0. W repozytorium potomnym zweryfikuj prawa do nowych treści, zachowaj NOTICE i licencje osób trzecich; nie traktuj licencji kodu jako licencji danych, modeli ani kwestionariuszy. Stosuj KISS i SemVer; testy porównują metadane dynamicznie. Bramka wydania pozostaje zamknięta do czasu rzeczywistej weryfikacji.
+
+## Postęp
+
+Zachowaj `ROADMAP.md`, dopasuj kryteria do komponentu i zaznaczaj je wyłącznie z dowodem. Raport: `python scripts/roadmap_progress.py`. Zadania: Issues/Milestones.

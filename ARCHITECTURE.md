@@ -21,3 +21,7 @@ Po utworzeniu `app-*` opisz rzeczywistego użytkownika, najważniejszy przypadek
 Szczegółowe źródła prawdy: [komponenty](docs/architecture/components.md), [przepływy danych](docs/architecture/data-flow.md), [topologia](docs/architecture/deployment.md), [model zagrożeń](docs/security/threat-model.md) i [ADR](docs/adr/README.md). Właściciel kontraktu i decyzje nie powinny być powielane w wielu dokumentach.
 
 **Przy pierwszej implementacji:** zastąp stan `NOT_DEFINED` diagramem aktualnych granic (np. C4 Context/Container), opisz rzeczywiste komponenty i ich źródła, wskaż kontrakty i testy. Nie przedstawiaj planu jako działającego środowiska. Zmiany architektury i dokumentacji wprowadzaj w tym samym PR. Limity: [standard dokumentacji](docs/documentation.md).
+
+## Minimalny opis docelowy
+
+Utrzymuj cel, granice, tabelę rzeczywistych modułów z lokalizacją w `src/`, kontrakty i zależności, prosty diagram przepływu (tekst lub Mermaid), platformy, wdrożenie i ograniczenia. Rozdziel plan od implementacji i odsyłaj do `docs/architecture/` oraz ADR. Przy zmianie architektury aktualizuj dokument w tym samym PR i wskaż testy kontraktów. Nie twórz warstw bez potrzeby. Limit: 12 000 znaków Unicode.
