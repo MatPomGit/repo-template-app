@@ -79,5 +79,5 @@ Aktualizuj ARCHITECTURE.md w tym samym PR co zmiana granic, modułów, zależno�
 
 Zaznacz kryterium ROADMAP dopiero po weryfikacji z odnośnikiem do rzeczywistego dowodu (Issue, PR, commit lub CI); po utracie ważności cofnij zaznaczenie. Nie wpisuj procentów ręcznie. Przed zakończeniem uruchom `python scripts/roadmap_progress.py`, `python scripts/validate_documentation.py`, walidator scaffold i adekwatne testy. Respektuj limity Unicode z config/documentation-policy.json; skracaj powtórzenia, nie zwiększaj limitów automatycznie. Nigdy nie skracaj wymaganych tekstów prawnych.
 
-## KISS: minimalna architektura i runbook
-Wybieraj najprostsze rozwiązanie spełniające rzeczywiste wymagania. Nie twórz warstw, usług, frameworków, abstrakcji, konfiguracji ani katalogów na zapas. Unikaj duplikowania kodu i metadanych. Preferuj prostą obsługę i jedną gałąź rozwojową główną; warianty platform umieszczaj w `src/`, gdy są potrzebne. Uzasadnij każdą dodatkową złożoność. Testy sprawdzają zachowanie i bezpieczeństwo, nie narzucają zbędnej struktury. Utrzymuj jeden obowiązkowy [runbook](docs/runbook.md); aktualizuj go wraz ze zmianami operacyjnymi. Nie publikuj go jako witryny.
+
+Utrzymuj jeden obowiązkowy [runbook](docs/runbook.md); aktualizuj go wraz ze zmianami operacyjnymi. Nie publikuj go jako witryny.
