@@ -81,6 +81,6 @@ Jeśli GUI jest potrzebne, twórz prosty, surowy interfejs: standardowe kontrolk
 
 Zaznacz ROADMAP tylko po weryfikacji z dowodem; cofaj nieaktualne oznaczenia. Przed zakończeniem uruchom roadmap_progress.py, walidatory i testy. Respektuj limity dokumentacji oraz teksty prawne.
 
-Aplikacje Python uruchamiaj przez `python run.py`: lokalne `.venv`, automatyczna instalacja przypiętych zależności runtime przy pierwszym starcie i po zmianie manifestu; bez globalnego pip, sudo ani płatnych usług. Błędy instalacji blokują start. SDK i sterowniki systemowe wymagają jawnych warunków; w innych technologiach używaj odpowiednika izolacji.
+Python: `run.py` tworzy `.venv`, instaluje przypięte zależności przy pierwszym starcie lub zmianie manifestu. Bez globalnego pip, sudo i kosztów; błąd blokuje start. Dostarcz wykonywalny `run.sh` do dwukliku; domyślnie GUI, jeśli istnieje. SDK/sterowniki są wymaganiami systemowymi; inne technologie: analogiczna izolacja.
 
 Rzeczywista aparatura: `MatPomGit/devices` jako kanon; [kontrakt](docs/hardware.md).
