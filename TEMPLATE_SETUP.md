@@ -25,3 +25,7 @@ W repozytoriach publicznych dopuszczone są GitHub-hosted runners do odizolowany
 ## Procedury publikacji i wydania
 
 Dla **każdej** aplikacji potomnej używaj [wytycznych GitHub Pages](docs/pages.md) (osobny katalog `pages/`, allowlisty źródła i renderu, dostępność, prywatność oraz niezależne zatwierdzenie) i [procedury release](docs/releases.md) (SemVer, macierz platform, testy exact SHA, pochodzenie artefaktu, osobna autoryzacja i rollback). Bramka Pages **nie jest** bramką wydania aplikacji. Brak wymuszonego CI/review w ustawieniach `main` oznacza blokadę integracji do czasu naprawy zasad repozytorium.
+
+## Domyślna licencja i prostota
+
+Materiały własne szablonu są licencjonowane na Apache-2.0. W repozytorium potomnym zweryfikuj prawa do nowych treści, zachowaj NOTICE i licencje osób trzecich; nie traktuj licencji kodu jako licencji danych, modeli ani kwestionariuszy. Stosuj KISS i SemVer; testy porównują metadane dynamicznie. Bramka wydania pozostaje zamknięta do czasu rzeczywistej weryfikacji.

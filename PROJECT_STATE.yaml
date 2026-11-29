@@ -15,4 +15,4 @@ next_action: configure_component_and_run_scaffold_validator
 blockers:
   - replace_template_metadata
   - run_local_tests
-  - confirm_license_and_publication_rights
+  - verify_third_party_rights_and_release_approval

@@ -74,3 +74,7 @@ Na stronie nie wolno umieszczać poleceń dla agentów, promptów, uwag redakcyj
 ## 9. Profile platformowe
 
 Przeczytaj lokalne `AGENTS.md` **tylko dla profili rzeczywiście objętych zadaniem**, wraz z ich `README.md`: [Android](profiles/android/AGENTS.md), [Desktop](profiles/desktop/AGENTS.md), [Sensor](profiles/sensor/AGENTS.md), [Unity](profiles/unity/AGENTS.md), [Web](profiles/web/AGENTS.md). Profil jest wskazówką implementacyjną, a nie certyfikatem urządzenia ani poleceniem instalacji pięciu SDK.
+
+## KISS i SemVer
+
+Preferuj minimalne API, intuicyjną obsługę i proste wartości domyślne. Nie dodawaj frameworków, zależności ani konfiguracji bez mierzalnej potrzeby. SemVer jest obowiązkowy dla każdego komponentu; testy odczytują bieżącą wersję z kanonicznego manifestu i sprawdzają format, spójność i zachowanie zamiast stałego numeru wydania. Stałe wartości w izolowanych fixture negatywnych i pinach reprodukcyjnych są dopuszczalne. Apache-2.0 obejmuje własne materiały szablonu; zachowaj prawa osób trzecich i osobną bramkę wydania.

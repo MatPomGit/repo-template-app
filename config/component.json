@@ -7,7 +7,7 @@
   "version": "0.1.0",
   "release_status": "scaffold",
   "owner": "REPLACE_OWNER",
-  "license_spdx": "UNDECIDED",
+  "license_spdx": "Apache-2.0",
   "platforms": [],
   "runtime": "REPLACE_RUNTIME",
   "interface_types": [],
